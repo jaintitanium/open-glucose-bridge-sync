@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "Open Glucose Bridge Sync",
+    "slug": "open-glucose-bridge-sync",
+    "version": "0.0.1",
+    "description": "Open-source prototype for bridging glucose readings into mobile health platforms with transparent consent, disclaimers, and audit-friendly sync behavior.",
+    "scheme": "open-glucose-bridge-sync",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "primaryColor": "#173B57",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F8FA"
+    },
+    "ios": {
+      "bundleIdentifier": "com.uniworldtechnologies.oneglucosebridgesync",
+      "buildNumber": "6",
+      "entitlements": {
+        "com.apple.developer.healthkit": true
+      },
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSHealthShareUsageDescription": "Open Glucose Bridge Sync may read glucose records from Apple Health only after you grant permission, so synced readings can be verified.",
+        "NSHealthUpdateUsageDescription": "Open Glucose Bridge Sync may write glucose records to Apple Health only after you grant permission."
+      },
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.uniworldtechnologies.oneglucosebridgesync",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.health.READ_BLOOD_GLUCOSE",
+        "android.permission.health.WRITE_BLOOD_GLUCOSE"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "./plugins/withHealthConnectAndroid",
+      [
+        "@kingstinct/react-native-healthkit",
+        {
+          "NSHealthShareUsageDescription": "Open Glucose Bridge Sync reads glucose records from Apple Health only after you grant permission, so synced readings can be verified.",
+          "NSHealthUpdateUsageDescription": "Open Glucose Bridge Sync writes Libre glucose records to Apple Health only after you grant permission."
+        }
+      ],
+      "react-native-health-connect",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 36,
+            "targetSdkVersion": 35,
+            "minSdkVersion": 26
+          }
+        }
+      ],
+      "expo-background-task"
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
+  }
+}

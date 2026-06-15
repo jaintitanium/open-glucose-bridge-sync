@@ -1,0 +1,39 @@
+{
+  "name": "open-glucose-bridge-sync",
+  "version": "0.0.1",
+  "main": "index.ts",
+  "dependencies": {
+    "@kingstinct/react-native-healthkit": "^14.0.2",
+    "@react-native-async-storage/async-storage": "^3.1.1",
+    "expo": "~56.0.11",
+    "expo-background-task": "~56.0.18",
+    "expo-crypto": "^56.0.4",
+    "expo-secure-store": "^56.0.4",
+    "expo-status-bar": "~56.0.4",
+    "expo-task-manager": "~56.0.18",
+    "expo-updates": "~56.0.19",
+    "lucide-react-native": "^1.18.0",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-health-connect": "^3.5.3",
+    "react-native-nitro-modules": "^0.35.9",
+    "react-native-svg": "^15.15.5"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.2.2",
+    "expo-build-properties": "^56.0.18",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --coverage"
+  },
+  "private": true
+}
